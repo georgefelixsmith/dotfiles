@@ -232,3 +232,9 @@ let g:UltiSnipsJumpForwardTrigger="<c-b>"
 let g:UltiSnipsJumpBackwardTrigger="<c-z>"
 
 :set autoread | au CursorHold * checktime | call feedkeys("lh")
+
+" Blamer config
+let g:blamer_enabled = 0
+let g:blamer_show_in_visual_modes = 1
+let g:blamer_show_in_insert_modes = 0
+highlight Blamer guifg=#87ffd7

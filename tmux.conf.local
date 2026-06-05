@@ -343,3 +343,8 @@ bind X confirm kill-window
 bind r source ~/.tmux.conf
 
 set-option -g mouse off
+
+set -g allow-passthrough on
+
+set -ga update-environment TERM
+set -ga update-environment TERM_PROGRAM
