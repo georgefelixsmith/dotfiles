@@ -59,7 +59,19 @@ for entry in "${LINKS[@]}"; do
 done
 
 echo
-echo "Done. Backups (if any) are in $HOME/.dotfiles-backup/"
+echo "Symlinks done. Backups (if any) are in $HOME/.dotfiles-backup/"
+
+# Install Homebrew packages.
+if command -v brew >/dev/null 2>&1; then
+  echo
+  echo "Installing Homebrew packages from Brewfile..."
+  brew bundle --file="$DOTFILES/Brewfile"
+else
+  echo
+  echo "Homebrew not found. Install it from https://brew.sh then run:"
+  echo "  brew bundle --file=\"$DOTFILES/Brewfile\""
+fi
+
 echo
 echo "To finish vim setup on a fresh machine:"
 echo "  1. git clone https://github.com/VundleVim/Vundle.vim.git ~/.vim/bundle/Vundle.vim"
