@@ -78,9 +78,6 @@ endif
 
 :let g:ctrlp_match_window = 'min:1,max:35'
 
-" Color scheme
-" set background=dark
-
 set colorcolumn=+1
 
 " Numbers
@@ -101,9 +98,6 @@ function! InsertTabWrapper()
 endfunction
 inoremap <Tab> <c-r>=InsertTabWrapper()<cr>
 inoremap <S-Tab> <c-n>
-
-" Exclude Javascript files in :Rtags via rails.vim due to warnings when parsing
-let g:Tlist_Ctags_Cmd="ctags --exclude='*.js'"
 
 " Index ctags from any project, including those outside Rails
 map <Leader>ct :!ctags -R .<CR>
@@ -126,11 +120,6 @@ vnoremap <down> <nop>
 vnoremap <left> <nop>
 vnoremap <right> <nop>
 
-" vim-rspec mappings
-nnoremap <Leader>t :call RunCurrentSpecFile()<CR>
-nnoremap <Leader>s :call RunNearestSpec()<CR>
-nnoremap <Leader>l :call RunLastSpec()<CR>
-
 " vim-test mappings
 nnoremap <silent> <Leader>t :TestNearest<CR>
 nnoremap <silent> <Leader>s :TestFile<CR>
@@ -141,9 +130,6 @@ let test#strategy = "vimux"
 let test#ruby#rspec#executable = 'bundle exec rspec'
 let g:VimuxOrientation = "h"
 let g:VimuxHeight = "40"
-
-" Run commands that require an interactive shell
-nnoremap <Leader>r :RunInInteractiveShell<space>
 
 " Treat <li> and <p> tags like the block tags they are
 let g:html_indent_tags = 'li\|p'
@@ -179,11 +165,8 @@ if filereadable($HOME . "/.vimrc.local")
   source ~/.vimrc.local
 endif
 
-" set t_Co=256
-
 set background=dark
 syntax enable
-" let g:solarized_termcolors=256
 colorscheme wombat256mod
 
 let g:NERDSpaceDelims = 1
@@ -198,17 +181,6 @@ endif
 
 
 
-" unicode symbols
-let g:airline_left_sep = '»'
-let g:airline_left_sep = '▶'
-let g:airline_right_sep = '«'
-let g:airline_right_sep = '◀'
-let g:airline_symbols.linenr = '␊'
-let g:airline_symbols.linenr = '␤'
-let g:airline_symbols.linenr = '¶'
-let g:airline_symbols.branch = '⎇'
-let g:airline_symbols.paste = 'ρ'
-let g:airline_symbols.paste = 'Þ'
 let g:airline_symbols.paste = '∥'
 let g:airline_symbols.whitespace = 'Ξ'
 
@@ -226,10 +198,6 @@ let g:airline_symbols.linenr = ''
 let g:webdevicons_enable_nerdtree = 0
 
 let &t_ut=''
-
-let g:UltiSnipsExpandTrigger="<S-tab>"
-let g:UltiSnipsJumpForwardTrigger="<c-b>"
-let g:UltiSnipsJumpBackwardTrigger="<c-z>"
 
 :set autoread | au CursorHold * checktime | call feedkeys("lh")
 
